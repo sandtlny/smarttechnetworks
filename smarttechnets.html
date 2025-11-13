@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Sandy — Personal Portfolio and Blog" />
-  <title>Sandy | Portfolio & Blog</title>
+  <title>Awe | Portfolio & Blog</title>
 
   <style>
     :root{
       --nav-height:64px;
       --accent:#06b6d4;
-      --bg-overlay: rgba(5,10,20,0.45);
+      --bg-overlay: rgba(0,0,0,0.18); /* reduced opacity so backgrounds show through */
       --font-sans: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     }
     *{box-sizing:border-box}
@@ -25,13 +25,15 @@
     .nav-links a{color:#fff;text-decoration:none;font-weight:500;padding:.35rem .5rem;border-radius:6px;transition: all .18s ease}
     .nav-links a:hover{color:var(--accent);background:rgba(255,255,255,0.03)}
 
-    /* Section / slideshow */
+    /* Section */
     .section{position:relative;min-height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;}
-    .bg-container{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+    .bg-container{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;overflow:hidden}
+    /* background images for slideshows & LQIP */
     .bg-image{
       position:absolute;inset:0;background-size:cover;background-position:center center;transform-origin:center center;
-      opacity:0;transition:opacity 1.2s ease;will-change:opacity,transform;
-      filter:contrast(1.03) saturate(1.02) brightness(.9);
+      opacity:0;transition:opacity 1.2s ease, filter .6s ease;will-change:opacity,transform;
+      z-index:0;
+      filter:contrast(1.05) saturate(1.03) brightness(.95);
     }
     .bg-image.active{opacity:1}
     .bg-image.kb{ animation:kb 16s linear infinite alternate; }
@@ -39,6 +41,10 @@
       0% { transform: scale(1) translate3d(0,0,0); }
       100% { transform: scale(1.06) translate3d(-1.5%, -1%, 0); }
     }
+
+    /* video background */
+    .bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:contrast(1.02) saturate(1.05) brightness(.9)}
+    .bg-video.fallback-poster{display:block;width:100%;height:100%;object-fit:cover}
 
     /* overlay content */
     .overlay{position:relative;z-index:5;color:white;text-align:center;padding:2rem;background:var(--bg-overlay);backdrop-filter: blur(2px);width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
@@ -53,7 +59,7 @@
 
     .footer{text-align:center;padding:1rem;background:linear-gradient(180deg, rgba(15,23,42,0.9), rgba(9,11,18,0.95));color:#cbd5e1;z-index:30}
 
-    /* Responsive */
+    /* small screens */
     @media (max-width:800px){
       .nav-links{display:none}
       .overlay-inner{padding:1.25rem}
@@ -78,8 +84,8 @@
     </div>
   </nav>
 
-  <!-- ===== Home (slideshow: hero, "intro" mood) ===== -->
-  <section id="home" class="section" data-bg-queries="futuristic,neon,city,technology">
+  <!-- ===== Home (slideshow: hero, curated images) ===== -->
+  <section id="home" class="section" data-bg-list='["https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1496307042754-5c6e8f8b3c6a?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -90,7 +96,7 @@
   </section>
 
   <!-- ===== About (slideshow: hardware / system mood) ===== -->
-  <section id="about" class="section" data-bg-queries="circuit,hardware,server,data-center">
+  <section id="about" class="section" data-bg-list='["https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1508873699372-7ae3b6f5f2a2?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -101,7 +107,7 @@
   </section>
 
   <!-- ===== Skills (slideshow: code / dev mood) ===== -->
-  <section id="skills" class="section" data-bg-queries="code,programming,developer,terminal">
+  <section id="skills" class="section" data-bg-list='["https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1526378728031-4b2f06a7b1f8?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -111,8 +117,8 @@
     </div>
   </section>
 
-  <!-- ===== Projects (slideshow: product / ux / data mood) ===== -->
-  <section id="projects" class="section" data-bg-queries="cloud,data,ai,project,product">
+  <!-- ===== Projects (slideshow: product / data mood) ===== -->
+  <section id="projects" class="section" data-bg-list='["https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -123,7 +129,7 @@
   </section>
 
   <!-- ===== Blog (slideshow: interface / futuristic mood) ===== -->
-  <section id="blog" class="section" data-bg-queries="interface,futuristic,ui,dashboard">
+  <section id="blog" class="section" data-bg-list='["https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -134,7 +140,7 @@
   </section>
 
   <!-- ===== Contact (slideshow: subtle city / professional) ===== -->
-  <section id="contact" class="section" data-bg-queries="city,lights,technology,network">
+  <section id="contact" class="section" data-bg-list='["https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=1920&q=80","https://images.unsplash.com/photo-1435224654926-ecc9f7fa028c?auto=format&fit=crop&w=1920&q=80"]'>
     <div class="bg-container" aria-hidden="true"></div>
     <div class="overlay">
       <div class="overlay-inner">
@@ -157,124 +163,123 @@
 
   <script>
     /*
-      All sections now use a "video-like" image slideshow: crossfade + Ken Burns.
-      Each section declares theme keywords via data-bg-queries; the script
-      generates 3 curated Unsplash Source queries per section, loads low-res placeholders,
-      then progressively swaps to high-res images and cycles with smooth crossfades.
-      The slideshow initialization is lazy: sections are only started when they enter the viewport.
+      Fixes applied:
+      - Replaced query-based Unsplash "source" approach with curated, hard-linked Unsplash image lists per section
+        (more predictable and reliable than live query endpoints).
+      - Reduced overlay opacity so images are visible through the overlay.
+      - Ensured bg-image elements have z-index:0 and overlay z-index:5.
+      - Added fast low-res -> high-res progressive swap and Ken Burns animation.
+      - Added console logging for load/error to help debug why an image might not appear.
     */
 
-    // Utility: generate Unsplash Source URLs for given query and resolution
-    function unsplashUrl(query, w=1920, h=Math.round((9/16)*1920)) {
-      // Using source.unsplash.com for simple query-based images
-      return `https://source.unsplash.com/${w}x${h}/?${encodeURIComponent(query)}`;
-    }
-
-    // Create a background element with optional LQIP low-res and high-res URL
-    function createBgImage(parent, lowUrl, highUrl, useKenBurns=false) {
+    function createBgImageEl({parent, low, high, useKenBurns=false, idx=0}){
       const el = document.createElement('div');
       el.className = 'bg-image';
-      if (useKenBurns) el.classList.add('kb');
+      if(useKenBurns) el.classList.add('kb');
       // apply low-res placeholder immediately if available
-      if (lowUrl) {
-        el.style.backgroundImage = `url("${lowUrl}")`;
-        el.style.filter = 'blur(6px) brightness(.8)';
+      if(low){
+        el.style.backgroundImage = `url("${low}")`;
+        el.style.filter = 'blur(6px) brightness(.9)';
       } else {
         el.style.backgroundColor = '#071029';
       }
       parent.appendChild(el);
 
-      // Preload high-res and replace when ready
-      if (highUrl) {
+      if(high){
         const img = new Image();
         img.crossOrigin = "anonymous";
-        img.src = highUrl;
+        img.src = high;
         img.onload = () => {
-          el.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.06)), url("${highUrl}")`;
+          console.log(`[bg] loaded high-res [${idx}]`, high);
+          el.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.06), rgba(0,0,0,0.06)), url("${high}")`;
           el.style.filter = '';
           el.dataset.loaded = '1';
         };
-        img.onerror = () => {
+        img.onerror = (ev) => {
+          console.error(`[bg] failed to load [${idx}]`, high, ev);
           el.dataset.loaded = '1';
         };
+      } else {
+        el.dataset.loaded = '1';
       }
       return el;
     }
 
-    // Build slideshow list of URLs from keywords (3 variants)
-    function buildListFromKeywords(keywords) {
-      const parts = keywords.split(',').map(s=>s.trim()).filter(Boolean);
-      const q1 = parts.join(',');
-      const q2 = (parts[0] ? `${parts[0]},digital,blue` : 'technology,digital');
-      const q3 = (parts.slice(0,2).join(',') || 'technology');
-      return [
-        {high: unsplashUrl(q1,1920,1080), low: unsplashUrl(q1,800,450)},
-        {high: unsplashUrl(q2,1920,1080), low: unsplashUrl(q2,800,450)},
-        {high: unsplashUrl(q3,1920,1080), low: unsplashUrl(q3,800,450)}
-      ];
-    }
-
-    // Start a slideshow in a section (create slides, show first, cycle)
-    function startSlideshow(sectionEl) {
-      if (sectionEl.dataset.slideshowInitiated) return;
-      sectionEl.dataset.slideshowInitiated = '1';
+    function initSlideshowFromList(sectionEl){
       const container = sectionEl.querySelector('.bg-container');
       if(!container) return;
+      const raw = sectionEl.dataset.bgList;
+      let list = [];
+      try { list = JSON.parse(raw || '[]'); } catch(e){ list = []; }
+      if(!Array.isArray(list) || list.length === 0) return;
 
-      const queries = sectionEl.dataset.bgQueries || 'technology,ai';
-      const list = buildListFromKeywords(queries);
+      // build slides with low-res (w=800,q=10) fallback where possible
+      const slides = list.map((url, i) => {
+        // try to create a low-res variant for Unsplash images by adding &w=800&q=10 or replacing w=1920->800
+        let low = null;
+        if(url.includes('images.unsplash.com')){
+          // if URL already has params, try to replace w param; otherwise append
+          if(url.includes('w=')) low = url.replace(/w=\d+/,'w=800').replace(/q=\d+/,'q=10');
+          else low = url.replace('?auto=format','?auto=format&fit=crop&w=800&q=10');
+        }
+        return createBgImageEl({parent: container, low, high: url, useKenBurns:true, idx: i});
+      });
 
-      const slides = list.map(item => createBgImage(container, item.low, item.high, true));
-      // show first slide as soon as low-res is applied
-      let current = 0;
-      slides[current].classList.add('active');
+      // show first slide as soon as low-res applied
+      let idx = 0;
+      slides[idx].classList.add('active');
 
-      // Preload next slides are already started by createBgImage; cycle every 8s
+      // cycle
       setInterval(() => {
-        slides[current].classList.remove('active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('active');
+        slides[idx].classList.remove('active');
+        idx = (idx + 1) % slides.length;
+        slides[idx].classList.add('active');
       }, 8000);
     }
 
-    // Lazy-init slideshows using IntersectionObserver
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) {
-          startSlideshow(entry.target);
+    // Initialize all slideshows on DOMContentLoaded so we can see them when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => {
+        const listRaw = section.dataset.bgList;
+        if(listRaw){
+          try {
+            const list = JSON.parse(listRaw);
+            if(Array.isArray(list) && list.length) {
+              initSlideshowFromList(section);
+            }
+          } catch(e) {
+            console.warn('[bg] invalid data-bg-list for', section.id);
+          }
         }
       });
-    }, {root: null, rootMargin: "0px", threshold: 0.25});
 
-    document.querySelectorAll('.section').forEach(s => observer.observe(s));
-
-    // Smooth scroll for nav links
-    document.querySelectorAll('.nav-links a').forEach(anchor => {
-      anchor.addEventListener('click', e => {
-        if(!anchor.getAttribute('href') || !anchor.getAttribute('href').startsWith('#')) return;
-        e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
-        if(target) target.scrollIntoView({behavior:'smooth', block: 'start'});
+      // UX helpers
+      document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', e => {
+          if(!anchor.getAttribute('href') || !anchor.getAttribute('href').startsWith('#')) return;
+          e.preventDefault();
+          const target = document.querySelector(anchor.getAttribute('href'));
+          if(target) target.scrollIntoView({behavior:'smooth', block: 'start'});
+        });
       });
+
+      const form = document.querySelector('.contact-form');
+      if(form){
+        form.addEventListener('submit', e=>{
+          e.preventDefault();
+          alert('Thank you! Sandy will get back to you soon.');
+          form.reset();
+        });
+      }
     });
 
-    // Contact form handler (kept simple)
-    const form = document.querySelector('.contact-form');
-    if(form){
-      form.addEventListener('submit', e=>{
-        e.preventDefault();
-        alert('Thank you! Sandy will get back to you soon.');
-        form.reset();
-      });
-    }
-
-    // Pause / resume animations when tab hidden to save CPU
+    // Pause Ken Burns animations when tab is hidden to save CPU
     document.addEventListener('visibilitychange', () => {
-      if(document.hidden) {
-        document.querySelectorAll('.bg-image.kb').forEach(el => el.style.animationPlayState = 'paused');
-      } else {
-        document.querySelectorAll('.bg-image.kb').forEach(el => el.style.animationPlayState = 'running');
-      }
+      const paused = document.hidden;
+      document.querySelectorAll('.bg-image.kb').forEach(el => {
+        el.style.animationPlayState = paused ? 'paused' : 'running';
+      });
     });
   </script>
 </body>
